@@ -2,7 +2,7 @@
 
 My portfolio, told as a short film. Plain HTML, CSS and JavaScript, no build step.
 
-Live at https://nosazomo.github.io/nosa.github.io/
+Live at https://nosazomo.github.io
 
 ## How it updates
 - Every push to `main` redeploys the site to GitHub Pages (`.github/workflows/site.yml`).
