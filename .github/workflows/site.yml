@@ -1,0 +1,48 @@
+name: Update posts and deploy site
+
+# Puts the site on GitHub Pages every time something is pushed, and every 3 hours
+# pulls the newest Substack posts into the "how i think" list first.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Pull the latest Substack posts
+        run: node scripts/update-substack.mjs || echo "feed unavailable; keeping the current list"
+      - name: Save the new posts
+        run: |
+          if [ -n "$(git status --porcelain index.html substack.json)" ]; then
+            git config user.name "substack-bot"
+            git config user.email "substack-bot@users.noreply.github.com"
+            git add index.html substack.json
+            git commit -m "Update Substack posts"
+            git push
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>nosa</title>
+  <meta name="claude:search" content="A dark, animated personal portfolio site. Grainy particles stream in to spell a name, glowing text fades in, a scroll-driven network of points zooms, connects and explodes to white, then a rotating word line and a rotating orb menu with numbered sections. Similar to an Awwwards-style interactive scrolling portfolio." />
+  <meta name="description" content="hello, im nosa. sociology + cs at columbia, building spark." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Sora:wght@200;300;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400&family=Inter+Tight:wght@200;300;500;600&family=JetBrains+Mono:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=1798404186" />
+</head>
+<body>
+  <!-- opening card: browsers need one click before any sound can play -->
+  <div id="gate" role="button" tabindex="0" aria-label="click to begin">
+    <div class="gate-inner">
+      <p class="gate-title">click anywhere to begin</p>
+      <p class="gate-sub">best with sound on</p>
+    </div>
+  </div>
+
+  <!-- music on / off -->
+  <button id="skip-story" type="button">skip the story <span aria-hidden="true">&rarr;</span></button>
+  <button id="sound-toggle" class="on" type="button" aria-pressed="true" aria-label="turn music off">
+    <span class="snd-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="snd-label"><span class="snd-track">the sound of myself</span><span class="snd-state">on</span></span>
+  </button>
+  <!-- 01 · the name forms from grain; a scroll scatters it away -->
+  <div id="credits" aria-live="polite">
+    <div class="grain" aria-hidden="true"></div>
+    <p class="cr-small">written &amp; directed by</p>
+    <p class="cr-name">nosazeme</p>
+  </div>
+  <section id="intro" class="scene on" aria-label="hello, im nosa">
+    <div class="pin">
+      <div id="hero" class="layer">
+        <div class="hello-float">
+          <h1 class="hello-name">hello, im nosa</h1>
+          <p class="hello-sub">and i like to tell stories.</p>
+        </div>
+        <button class="scroll-hint film-cue film-next begin-story" type="button" aria-label="begin the film">
+          <span class="fn-strip" aria-hidden="true"></span>
+          <span class="fn-label">begin the film</span><span class="fn-tri" aria-hidden="true">&#9656;</span>
+        </button>
+      </div>
+      <div class="grain" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- 02 · super 8 reel: "for a long time, i didnt know who i was." -->
+  <section id="film" class="scene film" aria-label="for a long time, i didnt know who i was">
+    <div class="analog" aria-hidden="true"></div>
+    <div class="film-stage">
+      <div class="super8" aria-hidden="true">
+        <div class="sprockets"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="gate">
+          <video class="reel" data-src="images/film/spark1.mp4" poster="images/film/spark1.jpg" muted loop playsinline preload="auto"></video>
+          <video class="reel clip" data-hold="2600" data-src="images/film/clip1.mp4" poster="images/film/clip1.jpg" muted loop playsinline preload="auto"></video>
+          <video class="reel" data-hold="1300" data-src="images/film/whoami.mp4" poster="images/film/whoami.jpg" muted loop playsinline preload="auto"></video>
+          <video class="reel clip" data-hold="2600" data-src="images/film/clip2.mp4" poster="images/film/clip2.jpg" muted loop playsinline preload="auto"></video>
+          <video class="reel" data-src="images/film/whoami2.mp4" poster="images/film/whoami2.jpg" muted loop playsinline preload="auto"></video>
+          <video class="gate-leak" data-src="images/film/leak.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+          <div class="gate-grain"></div>
+          <div class="gate-flash"></div>
+        </div>
+        <div class="super8-meta"><span>super 8</span><span class="rec">&#9679; 18 fps</span></div>
+      </div>
+      <p class="film-line">for a long time, i didnt know who i was.</p>
+    </div>
+      <button class="film-cue film-next" type="button" aria-label="next">
+        <span class="fn-strip" aria-hidden="true"></span>
+        <span class="fn-label">next</span><span class="fn-tri" aria-hidden="true">&#9656;</span>
+      </button>
+  </section>
+
+  <!-- 03 · super 8 reel 2: "i was constantly searching for my light" -> spark -->
+  <section id="film2" class="scene film" aria-label="by focusing on what i cared about, i could find myself in the process.">
+    <div class="analog" aria-hidden="true"></div>
+    <div class="film-stage">
+      <div class="super8" aria-hidden="true">
+        <div class="sprockets"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="gate">
+          <video class="reel" data-src="images/film/orb1.mp4" poster="images/film/orb1.jpg" muted loop playsinline preload="auto"></video>
+          <video class="reel clip" data-hold="3000" data-src="images/film/clip4.mp4" poster="images/film/clip4.jpg" muted loop playsinline preload="auto"></video>
+          <video class="reel" data-src="images/film/r2_a4db.mp4" poster="images/film/r2_a4db.jpg" muted loop playsinline preload="auto"></video>
+          <video class="reel" data-src="images/film/r2_23ad.mp4" poster="images/film/r2_23ad.jpg" muted loop playsinline preload="auto"></video>
+          <video class="gate-leak" data-src="images/film/leak.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+          <div class="gate-grain"></div>
+          <div class="gate-flash"></div>
+        </div>
+        <div class="super8-meta"><span>super 8</span><span class="rec">&#9679; 18 fps</span></div>
+      </div>
+      <p class="film-line s2-line"><span class="s2 s2-a cur">by focusing on what i cared about,</span><span class="s2 s2-b">i could find myself in the process.</span><span class="s2 s2-c">my <span class="w-spark">spark</span>.</span></p>
+      <canvas class="ember-canvas" aria-hidden="true"></canvas>
+    </div>
+      <button class="film-cue film-next" type="button" aria-label="next">
+        <span class="fn-strip" aria-hidden="true"></span>
+        <span class="fn-label">next</span><span class="fn-tri" aria-hidden="true">&#9656;</span>
+      </button>
+  </section>
+
+  <!-- 04 · inflection animation, opening on "I looked for it in the inflection points..." -->
+  <section id="inflection" class="scene" aria-label="inflection points">
+    <div class="pin">
+      <div class="analog" aria-hidden="true"></div>
+        <div id="shaped" class="layer">
+        <p class="glow-text">
+          I was looking for <span class="glow-word">direction</span> everywhere.
+        </p>
+      </div>
+      <!-- at the end the whole animation pulls back into a super 8 frame, like the other reels -->
+      <!-- the three inflection points as frames on one strip of super 8, advanced like a projector -->
+      <div class="infl-s8" aria-hidden="true">
+        <div class="super8">
+          <div class="sprockets"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="gate"><div class="istrip"></div><div class="gate-grain"></div><div class="gate-flash"></div></div>
+          <div class="super8-meta"><span>super 8</span><span class="rec">&#9679; <b class="ifr">01</b> / 03</span></div>
+        </div>
+      </div>
+      <div class="film-stage infl-stage" aria-hidden="true">
+        <div class="super8 infl-reel">
+          <div class="sprockets"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="gate"><div class="gate-grain"></div></div>
+          <div class="super8-meta"><span>super 8</span><span class="rec">&#9679; inflection points</span></div>
+        </div>
+      </div>
+      <div class="infl-frame"><canvas id="inflection-canvas"></canvas></div>
+      <button class="film-cue film-next" type="button" aria-label="next">
+        <span class="fn-strip" aria-hidden="true"></span>
+        <span class="fn-label">next</span><span class="fn-tri" aria-hidden="true">&#9656;</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 05 · the tv: the story plays on an old television -->
+  <section id="tv" class="scene" aria-label="now everything i create comes from my discovery of self">
+    <div class="analog" aria-hidden="true"></div>
+    <div class="tv-room">
+      <div class="super8 s8-tv">
+        <div class="sprockets" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="gate s8-gate">
+          <video class="tv-static end-clip cur" data-src="images/film/end1.mp4" poster="images/film/end1.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+          <video class="tv-static end-clip" data-src="images/film/end2.mp4" poster="images/film/end2.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+          <video class="tv-static end-clip" data-src="images/film/end3.mp4" poster="images/film/end3.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+          <div class="s8-dim" aria-hidden="true"></div>
+          <div class="burn-edge" aria-hidden="true"></div>
+          <div class="gate-grain" aria-hidden="true"></div>
+          <div class="tv-content">
+            <p class="tv-line tv-line-0">im not a programmer.<br /><span class="l0b">im a <span class="tv-swap tv-swap-0"><span class="cur">storyteller.</span><span>designer.</span><span>writer.</span><span>creative technologist.</span></span></span></p>
+            <p class="tv-line tv-line-1">it is my journey thus far that has taught me who i am.</p>
+            <p class="tv-line tv-line-2">And im building a tool that will<br />help students do the same.</p>
+          </div>
+        </div>
+        <div class="super8-meta"><span>super 8</span><span class="rec">&#9679; end of reel</span></div>
+      </div>
+      <button class="tv-enter film-next" type="button" aria-label="end film"><span class="fn-strip" aria-hidden="true"></span><span class="fn-label">end film</span><span class="fn-tri" aria-hidden="true">&#9656;</span></button>
+    </div>
+  </section>
+
+  <!-- 05 · rotating orb menu -->
+  <section id="index" class="scene void" aria-label="my world">
+    <canvas class="leaf-bg" aria-hidden="true"></canvas>
+    <canvas class="void-canvas" aria-hidden="true"></canvas>
+    <div class="void-fog" aria-hidden="true"></div>
+    <nav class="void-nav" aria-label="sections">
+      <button class="void-btn" type="button" data-page="how-i-think" style="--x:28%;--y:32%;--d:.95;--ph:0"><span class="vb-dot"></span><span class="vb-label">how i think</span></button>
+      <button class="void-btn" type="button" data-page="how-i-see" style="--x:71%;--y:27%;--d:.75;--ph:1.7"><span class="vb-dot"></span><span class="vb-label">how i see</span></button>
+      <button class="void-btn" type="button" data-page="spark" style="--x:62%;--y:70%;--d:1.15;--ph:3.1"><span class="vb-dot"></span><span class="vb-label">spark</span></button>
+      <button class="void-btn" type="button" data-page="work-index" style="--x:33%;--y:73%;--d:.85;--ph:4.4"><span class="vb-dot"></span><span class="vb-label">experience</span></button>
+    </nav>
+    <p class="void-hint">my world</p>
+    <button class="void-restart" type="button"><span aria-hidden="true">&larr;</span> back to start</button>
+  </section>
+
+
+
+  <!-- pages linked from the orb menu (ported from the old site) -->
+  <section class="page page-dark writing" id="how-i-think" aria-label="how i think" aria-hidden="true">
+  <div class="analog page-analog" aria-hidden="true"></div><div class="page-haze" aria-hidden="true"></div>
+  <a class="back" href="#menu">&larr; back</a>
+  <div class="writing-inner">
+    <h2>how i think</h2>
+    <ol class="articles" id="articles">
+      <li><a href="https://kingzeme.substack.com/p/i-thought-i-knew-who-i-was" target="_blank" rel="noopener">I thought I knew who I was.</a><time datetime="2026-10-19">Oct 19, 2026</time></li>
+      <li><a href="https://kingzeme.substack.com/p/forget-about-the-future-for-now" target="_blank" rel="noopener">forget about the future! (for now)</a><time datetime="2026-04-28">Apr 28, 2026</time></li>
+    </ol>
+    <a class="more" href="https://kingzeme.substack.com" target="_blank" rel="noopener">read more on substack &rarr;</a>
+  </div>
+</section>
+
+  <section class="page page-dark spark-page" id="spark" aria-label="spark" aria-hidden="true">
+  <div class="analog page-analog" aria-hidden="true"></div><div class="page-haze" aria-hidden="true"></div>
+  <a class="back" href="#menu">&larr; back</a>
+  <div class="spark-inner">
+    <h2><span class="w-spark">spark</span></h2>
+    <p>a tool that helps students discover their passions and the job that aligns with them.</p>
+    <p class="spark-soon">building</p>
+  </div>
+</section>
+
+  <section class="page page-dark seeing" id="how-i-see" aria-label="how i see" aria-hidden="true">
+  <div class="analog page-analog" aria-hidden="true"></div><div class="page-haze" aria-hidden="true"></div>
+  <a class="back" href="#menu">&larr; back</a>
+  <div class="seeing-inner">
+    <h2>how i see</h2>
+    <div class="clips">
+      <figure class="clip">
+        <video src="videos/team-adventure.mp4" poster="videos/team-adventure.jpg" controls preload="none" playsinline></video>
+        <figcaption><span class="clip-title">A team adventure</span><span class="clip-meta">3:54</span></figcaption>
+      </figure>
+      <figure class="clip">
+        <video src="videos/ophsides.mp4" poster="videos/ophsides.jpg" controls preload="none" playsinline></video>
+        <figcaption><span class="clip-title">Ophsides</span><span class="clip-meta">5:24</span></figcaption>
+      </figure>
+      <figure class="clip">
+        <video src="videos/walk-in-riverside.mp4" poster="videos/walk-in-riverside.jpg" controls preload="none" playsinline></video>
+        <figcaption><span class="clip-title">A walk in riverside</span><span class="clip-meta">2:37</span></figcaption>
+      </figure>
+      <figure class="clip">
+        <video src="videos/stills.mp4" poster="videos/stills.jpg" controls preload="none" playsinline></video>
+        <figcaption><span class="clip-title">Stills</span><span class="clip-meta">0:59</span></figcaption>
+      </figure>
+      <figure class="clip">
+        <video src="videos/warm-sundays.mp4" poster="videos/warm-sundays.jpg" controls preload="none" playsinline></video>
+        <figcaption><span class="clip-title">Warm Sundays with Friends</span><span class="clip-meta">1:16</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+  <section class="page page-dark index-film" id="work-index" aria-label="my index" aria-hidden="true">
+  <div class="analog page-analog" aria-hidden="true"></div><div class="page-haze" aria-hidden="true"></div>
+  <a class="back" href="#menu">&larr; back</a>
+  <div class="ix">
+    <header class="ix-head">
+      <p class="ix-kicker">my index</p>
+      <h2 class="ix-name">Nosa Omorogbe</h2>
+      <p class="ix-role">product design <em>+ strategy + storytelling</em></p>
+      <p class="ix-lede">the places that shaped me, in the order they happened.</p>
+      <p class="ix-contact"><a href="mailto:nfo2001@columbia.edu">nfo2001@columbia.edu</a><span>&middot;</span><a href="https://www.linkedin.com/in/nosazeme-faith-omorogbe-053b83337/" id="linkedin-link" target="_blank" rel="noopener">linkedin</a></p>
+    </header>
+
+    <ol class="ix-chapters">
+      <li class="ix-ch">
+        <p class="ix-num">chapter 01 &middot; may 2025 &ndash; 2026 &middot; remote</p>
+        <h3>Athlete to Athlete <span>mentor</span></h3>
+        <p class="ix-line">helping others find their way.</p>
+        <ul><li>Mentored young soccer players working toward playing in college.</li></ul>
+      </li>
+      <li class="ix-ch">
+        <p class="ix-num">chapter 02 &middot; june &ndash; august 2025 &middot; albany, ny</p>
+        <h3>Albany County <span>product design intern</span></h3>
+        <p class="ix-line">designing for real people.</p>
+        <ul>
+          <li>Designed and built an inventory management system for county operations using Microsoft Power Apps.</li>
+          <li>Led the system&rsquo;s UI from scratch, built to feel intuitive for over 100 county staff.</li>
+          <li>Cleaned and organized 2,000+ records in Excel so the data stayed accurate and consistent.</li>
+        </ul>
+      </li>
+      <li class="ix-ch">
+        <p class="ix-num">chapter 03 &middot; june &ndash; july 2026 &middot; hybrid</p>
+        <h3>The WIE Suite <span>product + strategy intern</span></h3>
+        <p class="ix-line">building systems that think.</p>
+        <ul>
+          <li>Built AI automations with HubSpot, OpenAI, Make.com and Claude for a weekly leadership report and a member matching system.</li>
+          <li>Led a member engagement analysis that lifted engagement 30% and lightened the head of community&rsquo;s workload.</li>
+        </ul>
+      </li>
+      <li class="ix-ch">
+        <p class="ix-num">chapter 04 &middot; july &ndash; august 2026 &middot; new york, ny</p>
+        <h3>ZACAO <span>marketing + operations intern</span></h3>
+        <p class="ix-line">learning to tell a story.</p>
+        <ul>
+          <li>Led brand storytelling for a premium Ghanaian tree-to-bar chocolate company across video, social and email, growing social engagement by 17.34%.</li>
+          <li>Led a full visual rebrand, with moodboards and an imagery direction that repositioned ZACAO as premium and design-forward.</li>
+          <li>Scripted founder-led video and launched serialized formats across five brand pillars.</li>
+        </ul>
+      </li>
+      <li class="ix-ch ix-now">
+        <p class="ix-num">chapter 05 &middot; now</p>
+        <h3>Spark <span>founder</span></h3>
+        <p class="ix-line">where it all leads.</p>
+        <ul><li>Sole founder, designing and building a product that helps students discover their passions and connect them to careers.</li></ul>
+      </li>
+    </ol>
+
+    <section class="ix-skills">
+      <p class="ix-num">what i carry with me</p>
+      <div class="ix-skill-cols">
+        <div><h4>technical</h4><p>Java &middot; Claude Code &middot; Figma &middot; Canva &middot; DaVinci Resolve</p></div>
+        <div><h4>creative</h4><p>Brand storytelling &middot; Filmmaking &middot; Photography &middot; Video editing/scripting &middot; Creative direction</p></div>
+      </div>
+    </section>
+  </div>
+</section>
+
+  <div id="cursor-glow" aria-hidden="true"></div>
+  <script src="js/media.js?v=1798404675"></script>
+  <script src="js/cursor.js?v=1798404675"></script>
+  <script src="js/sound.js?v=1798404675"></script>
+  <script src="js/hero.js?v=1798404675"></script>
+  <script src="js/inflection.js?v=1798404675"></script>
+  <script src="js/embers.js?v=1798404675"></script>
+  <script src="js/blast.js?v=1798404675"></script>
+  <script src="js/leaves.js?v=1798404675"></script>
+  <script src="js/substack.js?v=1798404675"></script>
+  <script src="js/main.js?v=1798404675"></script>
+</body>
+</html>
